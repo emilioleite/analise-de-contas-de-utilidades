@@ -1,9 +1,18 @@
 <!-- HTML template for the frontend react app: https://developer.mozilla.org/en-US/docs/Web/HTML -->
 <!doctype html>
-<html lang="en">
+<!-- lang="pt-BR": o conteúdo é em português. Antes estava "en", o que fazia o Chrome
+     oferecer/aplicar tradução automática numa página que já está em português.
+     translate="no" + meta google/notranslate: o tradutor automático reescreve os nós
+     de texto (envolve em <font>) e o React passa a falhar ao remover um nó que já não
+     é filho do elemento esperado — "removeChild ... not a child of this node".
+     Correção aplicada em 29/12/2026: este projeto tinha ficado sem ela desde 15/12,
+     quando o Cadastro Geral (67504) recebeu a mesma correção. -->
+<html lang="pt-BR" translate="no" class="notranslate">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google" content="notranslate" />
+    <meta http-equiv="Content-Language" content="pt-BR" />
     <title>Gestor de Utilidades — Dekazen</title>
     <meta
       name="description"
@@ -13,8 +22,8 @@
     <meta property="og:image" content="/og-image.png" />
   </head>
 
-  <body>
-    <div id="root"></div>
+  <body class="notranslate">
+    <div id="root" translate="no" class="notranslate"></div>
     <!-- @skip-protected: Do not remove. Required for app features. -->
     <script src="https://goskip.dev/skip.js"></script>
     <!-- @skip-protected: Do not remove. App entrypoint. -->
