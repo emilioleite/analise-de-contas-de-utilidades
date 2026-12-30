@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-19T23:07:34.578Z",
+  "generatedAt": "2026-12-30T17:58:31.157Z",
   "collections": [
     {
       "name": "users",
       "type": "auth",
       "apiRules": {
-        "list": "@request.auth.id != ''",
-        "view": "@request.auth.id != ''",
+        "list": "@request.auth.role = 'admin' || id = @request.auth.id",
+        "view": "@request.auth.role = 'admin' || id = @request.auth.id",
         "create": "@request.auth.id != '' && @request.auth.role = 'admin'",
         "update": "@request.auth.role = 'admin' || (@request.auth.id = id && @request.body.role:changed = false && @request.body.status:changed = false)",
         "delete": "@request.auth.role = 'admin'"
@@ -128,7 +128,7 @@
         "list": "@request.auth.id != ''",
         "view": "@request.auth.id != ''",
         "create": "@request.auth.id != ''",
-        "update": "@request.auth.id != ''",
+        "update": "@request.auth.role = 'admin' || owner = @request.auth.id",
         "delete": "@request.auth.role = 'admin'"
       },
       "fields": [
